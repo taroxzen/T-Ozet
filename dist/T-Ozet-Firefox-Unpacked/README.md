@@ -1,16 +1,26 @@
-﻿# 🎯 T-Özet
+# 🎯 T-Özet
 
-[![Sürüm](https://img.shields.io/badge/version-1.1.0-D71921?style=for-the-badge)](https://github.com/taroxzen/T-Ozet/releases)
+[![Sürüm](https://img.shields.io/badge/version-1.2.0-D71921?style=for-the-badge)](https://github.com/taroxzen/T-Ozet/releases)
 [![Tarayıcı](https://img.shields.io/badge/Chrome%20%2F%20Brave%20%2F%20Edge-Manifest%20V3-5B9BF6?style=for-the-badge)](#-kurulum)
 [![Tema](https://img.shields.io/badge/theme-Nothing%20Design-000000?style=for-the-badge)](#-tasarım)
 [![Geliştirici](https://img.shields.io/badge/dev-taroxzen-999999?style=for-the-badge)](https://github.com/taroxzen)
 
-> Haberleri, forumları ve seçtiğin metinleri **Gemini** ile saniyeler içinde özetleyen,
-> koyu **Nothing Design** temalı, hafif bir tarayıcı eklentisi.
-> Prompt şablonları Ayarlar sayfasından seçilir; popup yalnızca eylem butonlarını taşır.
-> Sürüm **1.1.0** — tamamen yeniden tasarlandı.
-> Proje: https://github.com/taroxzen/T-Ozet
-> Lisans: **GPL-3.0** — Taroxzen.
+> [!NOTE]
+> 🎯 Haberleri, forumları ve seçtiğin metinleri **Gemini** ile saniyeler içinde özetleyen hafif tarayıcı eklentisi.
+> 🧠 Prompt şablonları Ayarlar'da, eylem butonları popup'ta.
+> 🎨 Koyu **Nothing Design** · 🔒 Sıfır kayıt · 🧱 Sürüm **1.2.0**
+> 🏠 https://github.com/taroxzen/T-Ozet · 📄 **GPL-3.0** · 👤 Taroxzen
+
+<div align="center">
+
+| 🎯 **T-Özet** | 🧠 **Gemini** | 🔒 **Sıfır Kayıt** | 🎨 **Nothing Design** |
+|:---:|:---:|:---:|:---:|
+| Tek amaç: hızlı özet | Geçici Sohbet | Özet geçmişi yok | OLED siyah, düz yüzeyler |
+
+</div>
+
+> [!NOTE]
+> 📚 [Wiki](https://github.com/taroxzen/T-Ozet/wiki) · 🔐 [Güvenlik politikası](SECURITY.md) · 🛡️ [Güvenlik açığı bildir](https://github.com/taroxzen/T-Ozet/security/advisories/new)
 
 ---
 
@@ -23,6 +33,9 @@ prompt'u yazar ve gönderir. Cevap Gemini penceresinde belirir.
 ```
 Web sayfası  →  DOM metni  →  Prompt şablonu  →  Gemini (Geçici Sohbet)  →  Özet
 ```
+
+> [!TIP]
+> 🧭 **Hızlı gezinme** · ✨ [Özellikler](#-özellikler) · 📸 [Ekran görüntüleri](#-ekran-görüntüleri) · ⚙️ [Kurulum](#-kurulum) · 🧭 [Kullanım](#-kullanım) · 🔐 [İzinler](#-izinler) · 🛡️ [Gizlilik](#-gizlilik-ve-güvenlik) · 📄 [Lisans](#-lisans)
 
 ---
 
@@ -49,6 +62,10 @@ Web sayfası  →  DOM metni  →  Prompt şablonu  →  Gemini (Geçici Sohbet)
 
 ## 📸 Ekran görüntüleri
 
+> [!NOTE]
+> 🖼️ Görüntüler **Brave 158** üzerinde, eklenti `Chrome-Unpacked` klasöründen yüklenerek alındı.
+> 🎯 Soldaki kutular gerçek arayüzü gösterir; örnek/mockup değildir.
+
 ### Popup
 
 <img src="docs/screenshots/popup.png" width="320" alt="T-Özet popup arayüzü">
@@ -73,8 +90,9 @@ Web sayfası  →  DOM metni  →  Prompt şablonu  →  Gemini (Geçici Sohbet)
 1. `about:debugging#/runtime/this-firefox` adresini aç.
 2. **Geçici Eklenti Yükle** → `manifest.json` dosyasını seç.
 
-> Hazır paket: [`release/T-Ozet-v1.1.0-Chrome.zip`](release/)  
-> Firefox: [`release/T-Ozet-v1.1.0-Firefox.xpi`](release/)
+> [!TIP]
+> 📦 Hazır paketler: [`T-Ozet-v1.2.0-Chrome.zip`](release/T-Ozet-v1.2.0-Chrome.zip) · [`T-Ozet-v1.2.0-Firefox.xpi`](release/T-Ozet-v1.2.0-Firefox.xpi)
+> 🧪 Kaynak paket: [`T-Ozet-v1.2.0-Source.zip`](release/T-Ozet-v1.2.0-Source.zip)
 
 ---
 
@@ -141,7 +159,7 @@ Varsayılan akış tamamen manuel. Gemini yanıtı gerektiren otomatik analiz yo
 | `icons/` | 16 / 48 / 128 px ikonlar |
 | `docs/screenshots/` | Bu sayfadaki görseller |
 
-> `lib/` klasöründeki yerel WebGPU/Transformers.js denemesi **v1.1'de kullanılmaz**.
+> `lib/` klasöründeki yerel WebGPU/Transformers.js denemesi **v1.2'de kullanılmaz**.
 > Kaynak olarak durur; pakete dahil edilmez.
 
 ---
@@ -171,6 +189,10 @@ Kurulumda **yalnızca gerekenler** istenir. `<all_urls>` ile statik content scri
 ## 🛡️ Gizlilik ve güvenlik
 
 ### Kısa cevap
+
+> [!IMPORTANT]
+> 🔒 Özetler kaydedilmez, telemetri gönderilmez, uzaktan güncelleme alınmaz.
+> ⚠️ "Sıfır kayıt" = Gemini **Geçici Sohbet**. İçerik yine Google tarafından işlenir.
 
 | Endişe | Cevap |
 |---|---|
@@ -214,13 +236,19 @@ Fontlar Google Fonts üzerinden yüklenir: **Doto** (display), **Space Grotesk**
 
 ## 🧪 Doğrulama
 
-v1.1 arayüzü **Brave 158** üzerinde test edildi:
+v1.2 güvenlik sürümü doğrulandı:
+
+- ✅ 25 CodeQL uyarısının kök nedeni düzeltildi; 5 dosya kopyası senkron
+- ✅ 21/21 URL güvenlik birim testi geçti (host yanıltma, wildcard, port, yol)
+- ✅ Cumhuriyet haber sayfasında DOM çıkarımı: `main` kökü, 8.891 karakter, doğru başlık
+- ✅ Sürüm `1.2.0`, rozet `V1.2 / DARK`
+
+v1.1 arayüz testleri (Brave 158) korundu:
 
 - ✅ `theme.css`, fontlar ve tüm yerel kaynaklar HTTP 200
-- ✅ Sürüm `1.1.0`, rozet `V1.1 / DARK`
 - ✅ Gölge yok, pill butonlar, doğru renk token'ları
 - ✅ Doto / Space Grotesk / Space Mono yüklendi
-- ✅ 8 şablon, 2 öğretim satırı, aktif kart durumu
+- ✅ 8 şablon, 3 öğretim satırı, aktif kart durumu
 
 ---
 
@@ -264,6 +292,8 @@ Bu proje yapay zeka ile birlikte geliştirildi:
 
 <div align="center">
 
-**T-Özet** · Gemini ile başladı, HY4 ile son noktaları konuldu. Sade metin, net karar, sıfır gösteriş.
+| 🎯 **T-Özet** | 🧠 Gemini ile başladı | 🔧 HY4 ile bitti | 👤 Taroxzen imzası |
+|:---:|:---:|:---:|:---:|
+| sade metin | net karar | sıfır gösteriş | 📄 GPL-3.0 |
 
 </div>

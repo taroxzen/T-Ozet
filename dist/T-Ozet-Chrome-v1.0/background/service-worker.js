@@ -6,6 +6,27 @@
 const tabToPopupMap = new Map();
 let grantedOrigins = [];
 const TEACH_SESSION_MAX_AGE = 90000;
+const GEMINI_HOST = 'gemini.google.com';
+
+function parseHttpUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || !rawUrl) return null;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    return parsed;
+  } catch (e) {
+    return null;
+  }
+}
+
+function isGeminiPage(rawUrl) {
+  const parsed = parseHttpUrl(rawUrl);
+  return !!parsed && parsed.hostname === GEMINI_HOST;
+}
+
+function isAllowedPageUrl(rawUrl) {
+  return !!parseHttpUrl(rawUrl) && !isGeminiPage(rawUrl);
+}
 
 async function getTeachSession() {
   const res = await chrome.storage.local.get('teachSession');
@@ -51,7 +72,7 @@ if (chrome.webNavigation && chrome.webNavigation.onDOMContentLoaded) {
   chrome.webNavigation.onDOMContentLoaded.addListener((details) => {
     if (details.frameId !== 0) return;
     const url = details.url;
-    if (!url || !url.startsWith('http') || url.includes('gemini.google.com')) return;
+    if (!isAllowedPageUrl(url)) return;
     if (grantedOrigins.some(origin => matchesOrigin(url, origin))) {
       ensurePageScript(details.tabId, url);
     }
@@ -93,7 +114,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 // İzin verilmiş sitelerde yeni sayfa açılınca script'i hazırla.
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   if (changeInfo.status !== 'complete' || !tab.url) return;
-  if (!tab.url.startsWith('http') || tab.url.includes('gemini.google.com')) return;
+  if (!isAllowedPageUrl(tab.url)) return;
   if (grantedOrigins.some(origin => matchesOrigin(tab.url, origin))) {
     ensurePageScript(tabId, tab.url);
   }
@@ -234,10 +255,30 @@ async function refreshGrantedOrigins() {
   }
 }
 
-function matchesOrigin(url, pattern) {
-  const base = pattern.replace(/\/\*$/, '');
-  if (base.endsWith('://*')) return url.startsWith(base.replace('*', ''));
-  return url.startsWith(base);
+function matchesOrigin(rawUrl, pattern) {
+  const target = parseHttpUrl(rawUrl);
+  if (!target) return false;
+  if (pattern === '<all_urls>') return true;
+  if (typeof pattern !== 'string') return false;
+
+  const base = pattern.endsWith('/*') ? pattern.slice(0, -2) : pattern;
+  let allowed;
+  try {
+    allowed = new URL(base);
+  } catch (e) {
+    return false;
+  }
+  if (allowed.protocol !== target.protocol || allowed.port !== target.port) return false;
+
+  if (allowed.hostname.startsWith('*.')) {
+    const suffix = allowed.hostname.slice(2);
+    if (target.hostname !== suffix && !target.hostname.endsWith('.' + suffix)) return false;
+  } else if (allowed.hostname !== target.hostname) {
+    return false;
+  }
+
+  const allowedPath = allowed.pathname.endsWith('/') ? allowed.pathname.slice(0, -1) : allowed.pathname;
+  return !allowedPath || target.pathname === allowedPath || target.pathname.startsWith(allowedPath + '/');
 }
 
 async function ensureClipboardPermission() {
@@ -250,7 +291,7 @@ async function ensureClipboardPermission() {
 async function ensurePageScript(tabId, url) {
   if (!tabId) return false;
   try {
-    if (url && (!url.startsWith('http') || url.includes('gemini.google.com'))) return false;
+    if (url && !isAllowedPageUrl(url)) return false;
     await ensureClipboardPermission();
     await chrome.scripting.insertCSS({
       target: { tabId },
@@ -308,7 +349,7 @@ async function cleanupGeminiPopups() {
     const allWindows = await chrome.windows.getAll({ populate: true });
     for (const win of allWindows) {
       if (win.type === 'popup') {
-        const hasGeminiTab = win.tabs && win.tabs.some(t => t.url && t.url.includes('gemini.google.com'));
+        const hasGeminiTab = win.tabs && win.tabs.some(t => isGeminiPage(t.url));
         if (hasGeminiTab) await chrome.windows.remove(win.id).catch(() => {});
       }
     }

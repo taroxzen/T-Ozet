@@ -6,8 +6,9 @@ T-Özet, Gemini tabanlı bir tarayıcı eklentisidir. Güvenlik açıklarının 
 
 | Sürüm | Destek |
 |---|---|
-| 1.1.0 | ✅ Evet |
-| 1.0.x | ❌ Hayır — 1.1.0'a yükselt |
+| 1.2.0 | ✅ Evet |
+| 1.1.0 | ⚠️ Kısmi — güvenlik düzeltmesi 1.2.0'da |
+| 1.0.x | ❌ Hayır — 1.2.0'a yükselt |
 
 ## Açık bildirim
 

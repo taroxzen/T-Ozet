@@ -1,5 +1,23 @@
 # 📝 Changelog
 
+## v1.2.0 — 03.12.2026
+
+### 🔐 Güvenlik
+
+- 25 açık CodeQL uyarısı giderildi: `js/incomplete-url-substring-sanitization` ve `js/incomplete-sanitization`.
+- URL alt-dizgi kontrolleri (`startsWith('http')`, `includes('gemini.google.com')`) yerine `new URL()` ile protokol + tam hostname doğrulaması.
+- `gemini.google.com.evil.example` ve `gemini.google.com@evil.example` gibi yanıltıcı adreslere script injection engellendi.
+- İzin eşleştirmesinde tek seferlik `replace` kaldırıldı; wildcard host, port ve yol sınırı artık doğrulanıyor.
+- Düzeltme tüm paket kopyalarına uygulandı: `background/`, `Chrome-Unpacked/`, `dist/`.
+
+### ✅ Doğrulama
+
+- 21/21 güvenlik birim testi geçti: URL ayrıştırma, host yanıltma, wildcard izin, path/port sınırları.
+- Cumhuriyet haber sayfasında DOM çıkarımı test edildi: `main` kökü, 8.891 karakter, doğru başlık.
+- Paket sürümü `1.2.0` olarak yayınlandı.
+
+---
+
 ## v1.1.0 — 21.11.2026
 
 ### 🎨 Tam tema değişimi

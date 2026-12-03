@@ -1,4 +1,4 @@
-﻿/** T-Özet v1.1 — Popup: şablonlar Ayarlar'da, burada sadece eylemler. */
+/** T-Özet v1.2 — Popup: şablonlar Ayarlar'da, burada sadece eylemler. */
 document.addEventListener('DOMContentLoaded', () => {
   const btnOptions = document.getElementById('btn-options');
   const btnOpenDirect = document.getElementById('btn-open-gemini-direct');
